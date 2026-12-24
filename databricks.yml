@@ -1,0 +1,20 @@
+# Declarative Automation Bundle for the Lakehouse RAG medallion pipeline
+bundle:
+  name: lakehouse_rag_pipeline
+
+include:
+  - resources/*.yml
+
+# Keep secrets and non-Databricks artifacts out of bundle deployments
+sync:
+  exclude:
+    - .env
+    - factory/**
+    - dataset/**
+    - linkedService/**
+    - pipeline/**
+
+targets:
+  dev:
+    default: true
+    mode: development
