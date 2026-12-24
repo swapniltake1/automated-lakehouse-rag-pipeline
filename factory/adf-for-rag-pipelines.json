@@ -1,0 +1,16 @@
+{
+	"name": "adf-for-rag-pipelines",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "53b5c262-9dff-444c-9bff-7ecae06506ab",
+		"tenantId": "34b95a7d-2b45-482f-b947-3aa6e12abdb3"
+	}
+}
