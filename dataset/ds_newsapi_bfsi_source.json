@@ -1,0 +1,20 @@
+{
+	"name": "ds_newsapi_bfsi_source",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_rest_newsapi",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"relative_url": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "RestResource",
+		"typeProperties": {
+			"relativeUrl": "@dataset().relative_url"
+		},
+		"schema": []
+	}
+}
