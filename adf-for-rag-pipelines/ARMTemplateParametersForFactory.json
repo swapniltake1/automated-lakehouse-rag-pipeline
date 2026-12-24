@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-for-rag-pipelines"
+		},
+		"ls_adls_gen2_rag_accountKey": {
+			"value": ""
+		},
+		"ls_azure_databricks_rag_accessToken": {
+			"value": ""
+		},
+		"ls_adls_gen2_rag_properties_typeProperties_url": {
+			"value": "https://lakehouseragstg.dfs.core.windows.net/"
+		},
+		"ls_rest_newsapi_properties_typeProperties_url": {
+			"value": "https://newsapi.org/v2/"
+		}
+	}
+}
