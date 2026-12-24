@@ -1,0 +1,18 @@
+resources:
+  jobs:
+    lakehouse_rag_medallion_job:
+      name: lakehouse_rag_medallion_job
+      max_concurrent_runs: 1
+      performance_target: PERFORMANCE_OPTIMIZED
+      queue:
+        enabled: true
+      tasks:
+        - task_key: silver_md5_chunk_delta
+          notebook_task:
+            notebook_path: ../notebooks/01_silver_md5_chunk_delta.ipynb
+
+        - task_key: gold_embeddings_chroma
+          depends_on:
+            - task_key: silver_md5_chunk_delta
+          notebook_task:
+            notebook_path: ../notebooks/02_gold_embeddings_vector.ipynb

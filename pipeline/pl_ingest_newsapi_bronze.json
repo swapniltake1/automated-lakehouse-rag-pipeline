@@ -21,7 +21,10 @@
 						"requestInterval": "00.00:00:00.010",
 						"requestMethod": "GET",
 						"additionalHeaders": {
-							"X-Api-Key": "@pipeline().parameters.p_newsapi_key"
+							"X-Api-Key": {
+								"value": "@pipeline().parameters.p_newsapi_key",
+								"type": "Expression"
+							}
 						},
 						"paginationRules": {
 							"supportRFC5988": "true"
@@ -60,6 +63,33 @@
 						}
 					}
 				]
+			},
+			{
+				"name": "lakehouse_rag_medallion_job",
+				"type": "DatabricksJob",
+				"dependsOn": [
+					{
+						"activity": "Copy_NewsAPI_To_Bronze",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"jobId": "918380047827883"
+				},
+				"linkedServiceName": {
+					"referenceName": "ls_azure_databricks_rag",
+					"type": "LinkedServiceReference"
+				}
 			}
 		],
 		"parameters": {
