@@ -1,0 +1,70 @@
+{
+	"name": "pl_ingest_newsapi_bronze",
+	"properties": {
+		"activities": [
+			{
+				"name": "Copy_NewsAPI_To_Bronze",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "RestSource",
+						"httpRequestTimeout": "00:01:40",
+						"requestInterval": "00.00:00:00.010",
+						"requestMethod": "GET",
+						"additionalHeaders": {
+							"X-Api-Key": "@pipeline().parameters.p_newsapi_key"
+						},
+						"paginationRules": {
+							"supportRFC5988": "true"
+						}
+					},
+					"sink": {
+						"type": "JsonSink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						},
+						"formatSettings": {
+							"type": "JsonWriteSettings"
+						}
+					},
+					"enableStaging": false
+				},
+				"inputs": [
+					{
+						"referenceName": "ds_newsapi_bfsi_source",
+						"type": "DatasetReference",
+						"parameters": {
+							"relative_url": "everything?q=banking+OR+fintech+OR+RBI&language=en&sortBy=publishedAt&pageSize=20"
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "ds_adls_bronze_newsapi_json",
+						"type": "DatasetReference",
+						"parameters": {
+							"folder_path": "@concat('newsapi/', formatDateTime(utcNow(), 'yyyy/MM/dd'))",
+							"file_name": "@concat('bfsi_news_', formatDateTime(utcNow(), 'HHmmss'), '.json')"
+						}
+					}
+				]
+			}
+		],
+		"parameters": {
+			"p_newsapi_key": {
+				"type": "string",
+				"defaultValue": "8a23e0666ed444ad81109dea0d68fe46"
+			}
+		},
+		"annotations": []
+	}
+}
