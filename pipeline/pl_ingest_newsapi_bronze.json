@@ -52,7 +52,10 @@
 						"referenceName": "ds_adls_bronze_newsapi_json",
 						"type": "DatasetReference",
 						"parameters": {
-							"folder_path": "@concat('newsapi/', formatDateTime(utcNow(), 'yyyy/MM/dd'))",
+							"folder_path": {
+								"value": "@concat('raw_incoming/newsapi/', formatDateTime(utcNow(), 'yyyy/MM/dd'))",
+								"type": "Expression"
+							},
 							"file_name": "@concat('bfsi_news_', formatDateTime(utcNow(), 'HHmmss'), '.json')"
 						}
 					}
@@ -61,8 +64,7 @@
 		],
 		"parameters": {
 			"p_newsapi_key": {
-				"type": "string",
-				"defaultValue": "8a23e0666ed444ad81109dea0d68fe46"
+				"type": "string"
 			}
 		},
 		"annotations": []
