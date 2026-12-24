@@ -1,0 +1,13 @@
+{
+	"name": "ls_azure_databricks_rag",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"description": "Connect ADF to Databricks & Trigger the Workflow",
+		"annotations": [],
+		"type": "AzureDatabricks",
+		"typeProperties": {
+			"domain": "https://adb-7405613926220868.8.azuredatabricks.net",
+			"encryptedCredential": "ew0KICAiVmVyc2lvbiI6ICIyMDE3LTExLTMwIiwNCiAgIlByb3RlY3Rpb25Nb2RlIjogIktleSIsDQogICJTZWNyZXRDb250ZW50VHlwZSI6ICJQbGFpbnRleHQiLA0KICAiQ3JlZGVudGlhbElkIjogIkRBVEFGQUNUT1JZQDIwQUYxMkI2LUFGOUUtNDQwNy1CODlBLUI3QjU4M0YwQzc2Ql9kNTQ5YjUwMC05MzA4LTQzM2ItYjQ1OS01N2I3MjUzYjc3ODciDQp9"
+		}
+	}
+}
