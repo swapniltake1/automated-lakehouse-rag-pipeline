@@ -1,5 +1,5 @@
 {
-	"name": "trigger1_hourly",
+	"name": "trigger1_10mins",
 	"properties": {
 		"annotations": [],
 		"runtimeState": "Started",
