@@ -90,6 +90,35 @@
 					"referenceName": "ls_azure_databricks_rag",
 					"type": "LinkedServiceReference"
 				}
+			},
+			{
+				"name": "Fail1",
+				"type": "Fail",
+				"dependsOn": [
+					{
+						"activity": "Copy_NewsAPI_To_Bronze",
+						"dependencyConditions": [
+							"Failed"
+						]
+					},
+					{
+						"activity": "lakehouse_rag_medallion_job",
+						"dependencyConditions": [
+							"Failed"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"message": {
+						"value": "'Hey swap, your pipeline Filed:'\n@{pipeline().Pipeline},\n@{pipeline().TriggerTime}\n",
+						"type": "Expression"
+					},
+					"errorCode": {
+						"value": "@{pipeline().Pipeline}",
+						"type": "Expression"
+					}
+				}
 			}
 		],
 		"parameters": {
