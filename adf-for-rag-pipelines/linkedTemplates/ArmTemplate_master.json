@@ -23,6 +23,10 @@
 			"type": "string",
 			"defaultValue": "https://newsapi.org/v2/"
 		},
+		"trigger1_hourly_properties_pl_ingest_newsapi_bronze_parameters_p_newsapi_key": {
+			"type": "string",
+			"defaultValue": "8a23e0666ed444ad81109dea0d68fe46"
+		},
 		"containerUri": {
 			"type": "string",
 			"metadata": "URI to storage account containing linked ARM templates"
@@ -61,6 +65,9 @@
 					},
 					"ls_rest_newsapi_properties_typeProperties_url": {
 						"value": "[parameters('ls_rest_newsapi_properties_typeProperties_url')]"
+					},
+					"trigger1_hourly_properties_pl_ingest_newsapi_bronze_parameters_p_newsapi_key": {
+						"value": "[parameters('trigger1_hourly_properties_pl_ingest_newsapi_bronze_parameters_p_newsapi_key')]"
 					}
 				}
 			},
