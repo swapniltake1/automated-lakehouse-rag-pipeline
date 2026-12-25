@@ -17,7 +17,7 @@
 		"ls_rest_newsapi_properties_typeProperties_url": {
 			"value": "https://newsapi.org/v2/"
 		},
-		"trigger1_hourly_properties_pl_ingest_newsapi_bronze_parameters_p_newsapi_key": {
+		"trigger1_10mins_properties_pl_ingest_newsapi_bronze_parameters_p_newsapi_key": {
 			"value": "8a23e0666ed444ad81109dea0d68fe46"
 		},
 		"containerUri": {

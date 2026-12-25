@@ -23,7 +23,7 @@
 			"type": "string",
 			"defaultValue": "https://newsapi.org/v2/"
 		},
-		"trigger1_hourly_properties_pl_ingest_newsapi_bronze_parameters_p_newsapi_key": {
+		"trigger1_10mins_properties_pl_ingest_newsapi_bronze_parameters_p_newsapi_key": {
 			"type": "string",
 			"defaultValue": "8a23e0666ed444ad81109dea0d68fe46"
 		}
@@ -405,7 +405,7 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/trigger1_hourly')]",
+			"name": "[concat(parameters('factoryName'), '/trigger1_10mins')]",
 			"type": "Microsoft.DataFactory/factories/triggers",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -418,7 +418,7 @@
 							"type": "PipelineReference"
 						},
 						"parameters": {
-							"p_newsapi_key": "[parameters('trigger1_hourly_properties_pl_ingest_newsapi_bronze_parameters_p_newsapi_key')]"
+							"p_newsapi_key": "[parameters('trigger1_10mins_properties_pl_ingest_newsapi_bronze_parameters_p_newsapi_key')]"
 						}
 					}
 				],
