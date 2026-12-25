@@ -94,7 +94,8 @@
 		],
 		"parameters": {
 			"p_newsapi_key": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "8a23e0666ed444ad81109dea0d68fe46"
 			}
 		},
 		"annotations": []

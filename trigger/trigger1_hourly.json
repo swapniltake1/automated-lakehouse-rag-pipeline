@@ -1,0 +1,28 @@
+{
+	"name": "trigger1_hourly",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Stopped",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "pl_ingest_newsapi_bronze",
+					"type": "PipelineReference"
+				},
+				"parameters": {
+					"p_newsapi_key": "8a23e0666ed444ad81109dea0d68fe46"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Minute",
+				"interval": 10,
+				"startTime": "2026-12-25T04:21:00",
+				"endTime": "2026-12-26T04:21:00",
+				"timeZone": "India Standard Time"
+			}
+		}
+	}
+}
