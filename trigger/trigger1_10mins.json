@@ -10,7 +10,7 @@
 					"type": "PipelineReference"
 				},
 				"parameters": {
-					"p_newsapi_key": "8a23e0666ed444ad81109dea0d68fe46"
+					"p_newsapi_key": "add-api-key"
 				}
 			}
 		],
